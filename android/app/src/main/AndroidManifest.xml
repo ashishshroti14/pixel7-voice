@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!--
+        100% OFFLINE & UPI/BANKING SAFE:
+        - ZERO android.permission.INTERNET
+        - ZERO BIND_ACCESSIBILITY_SERVICE (no screen reading)
+        - ZERO SYSTEM_ALERT_WINDOW (no screen overlays / tapjacking risk)
+        - ZERO WRITE_SECURE_SETTINGS (no privileged settings writes)
+        - ZERO background foreground services
+    -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+
+    <application
+        android:allowBackup="false"
+        android:label="PixelVoice"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.Material3.Dark.NoActionBar">
+
+        <activity
+            android:name=".ui.MainActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Dedicated local target activity for automated ADB end-to-end verification -->
+        <activity
+            android:name=".ui.SmokeTestActivity"
+            android:exported="true"
+            android:windowSoftInputMode="stateAlwaysHidden" />
+
+        <!--
+            Primary UPI-safe Voice-Only IME:
+            Keeps Gboard as your default keyboard, opens cleanly via the Keyboard Switcher /
+            Globe key, listens offline with Tensor G2 NEON Parakeet TDT, and auto-stops &
+            snaps straight back to Gboard after silence.
+        -->
+        <service
+            android:name=".ime.VoiceOnlyImeService"
+            android:exported="true"
+            android:label="PixelVoice"
+            android:permission="android.permission.BIND_INPUT_METHOD">
+            <intent-filter>
+                <action android:name="android.view.InputMethod" />
+            </intent-filter>
+            <meta-data
+                android:name="android.view.im"
+                android:resource="@xml/method" />
+        </service>
+
+    </application>
+</manifest>

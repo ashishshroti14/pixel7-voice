@@ -1,0 +1,42 @@
+# Models, weights, and large datasets
+models/
+eval_suite/*.wav
+android/app/src/main/assets/smoke_test.wav
+third_party/
+*.onnx
+*.onnx.data
+*.safetensors
+*.pvox
+*.bin
+*.zip
+*.tar.gz
+*.tgz
+
+# Python / uv
+tools/.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# CMake / Native builds
+build/
+bench/build*/
+engine/build*/
+
+# Android / Gradle
+android/.gradle/
+android/local.properties
+android/app/build/
+android/build/
+*.apk
+*.aab
+*.iml
+.idea/
+
+# Signing keys & local secrets
+*.jks
+*.keystore
+*.p12
+*.pem
+.env
+.env.*

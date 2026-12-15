@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">PixelVoice</string>
+    <string name="accessibility_desc">Injects offline dictated text directly into the focused text field while keeping Gboard untouched.</string>
+</resources>
